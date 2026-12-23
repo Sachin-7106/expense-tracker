@@ -1,0 +1,13 @@
+services:
+  web:
+    image: ${DOCKERHUB_USERNAME:?Create a .env file with DOCKERHUB_USERNAME}/expense-tracker:latest
+    container_name: expense-tracker
+    ports:
+      - "127.0.0.1:5000:5000"   # reachable only from your own computer
+    volumes:
+      - expense-data:/app/data  # keeps expenses when the container is replaced
+    restart: unless-stopped
+
+volumes:
+  expense-data:
+    name: expense-data

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>Expense Tracker</h1>
+
+    <section class="card">
+      <h2>Add expense</h2>
+      <form id="expense-form">
+        <label>Title <input name="title" maxlength="100" required placeholder="Lunch"></label>
+        <label>Amount (₹) <input name="amount" type="number" min="0.01" max="10000000" step="0.01" required></label>
+        <label>Category
+          <select name="category">
+            {% for c in categories %}<option>{{ c }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>Date <input name="date" type="date" required></label>
+        <button type="submit">Add</button>
+      </form>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Expenses</h2>
+        <label>Month <input id="month" type="month"></label>
+        <button id="show-all" type="button" class="plain">Show all</button>
+      </div>
+      <p class="total">Total: <strong id="total">₹0.00</strong></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Date</th><th>Title</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty">No expenses yet.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card"><h2>By category</h2><ul id="by-category"></ul></section>
+      <section class="card"><h2>By month</h2><ul id="by-month"></ul></section>
+    </div>
+
+    <footer>Version: {{ version[:7] }}</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
